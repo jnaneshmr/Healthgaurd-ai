@@ -1,0 +1,36 @@
+# Diabetes Risk Configuration
+project_name: "HealthGuard AI - Diabetes"
+seed: 42
+
+paths:
+  raw_data_dir: "data/raw/diabetes"
+  processed_data_dir: "data/processed/diabetes"
+  artifacts_dir: "ml/artifacts/diabetes"
+  reports_dir: "ml/reports/diabetes"
+
+data:
+  # CDC Diabetes Health Indicators (BRFSS 2015)
+  cdc_diabetes_id: 891
+  # Pima Indians Diabetes
+  pima_diabetes_csv: "data/raw/diabetes/pima_indians.csv"
+
+  target: "Diabetes_binary"
+
+  # Implausible values to treat as NaN
+  implausible_values:
+    BMI: [0]
+    BloodPressure: [0]
+    SkinThickness: [0]
+    Insulin: [0]
+    Glucose: [0]
+
+models:
+  logistic_regression:
+    C: [0.01, 0.1, 1.0, 10.0]
+  random_forest:
+    n_estimators: [100, 200]
+    max_depth: [10, 20]
+  xgboost:
+    n_estimators: [100, 200]
+    learning_rate: [0.01, 0.1]
+    max_depth: [3, 5, 7]

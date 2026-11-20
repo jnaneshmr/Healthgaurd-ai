@@ -1,0 +1,55 @@
+# Cardio Risk Configuration
+project_name: "HealthGuard AI - Cardio"
+seed: 42
+
+paths:
+  raw_data_dir: "data/raw/cardio"
+  processed_data_dir: "data/processed/cardio"
+  artifacts_dir: "ml/artifacts/cardio"
+  reports_dir: "ml/reports/cardio"
+
+data:
+  # UCI Heart Disease has 14 features + site
+  uci_heart_disease_id: 45
+  # Framingham is usually a CSV
+  framingham_csv: "data/raw/cardio/framingham.csv"
+
+  target: "target"
+
+  # Implausible values to treat as NaN
+  implausible_values:
+    trestbps: [0]
+    chol: [0]
+    thalach: [0]
+
+features:
+  numerical:
+    - age
+    - trestbps
+    - chol
+    - thalach
+    - oldpeak
+  categorical:
+    - sex
+    - cp
+    - fbs
+    - restecg
+    - exang
+    - slope
+    - ca
+    - thal
+
+models:
+  logistic_regression:
+    C: [0.01, 0.1, 1.0, 10.0]
+  random_forest:
+    n_estimators: [100, 200]
+    max_depth: [null, 10, 20]
+  xgboost:
+    n_estimators: [100, 200]
+    learning_rate: [0.01, 0.1]
+    max_depth: [3, 5, 7]
+  mlp:
+    hidden_layers: [64, 32]
+    lr: 0.001
+    epochs: 100
