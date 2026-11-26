@@ -16,8 +16,8 @@ def main():
     print(f"Python Executable : {PYTHON_EXE}")
     print("-" * 60)
 
-    # 1. Start FastAPI backend
-    print("\n[1/2] 🚀 Starting FastAPI Backend on http://127.0.0.1:8000 ...")
+    # 1. Start FastAPI backend (which serves the modern React + Tailwind UI at /)
+    print("\n[1/2] 🚀 Starting FastAPI Backend & React UI on http://127.0.0.1:8000 ...")
     backend_cmd = [
         PYTHON_EXE, "-m", "uvicorn", "backend.app.main:app",
         "--host", "127.0.0.1", "--port", "8000"
@@ -25,9 +25,9 @@ def main():
     backend_proc = subprocess.Popen(backend_cmd, cwd=REPO_DIR)
     time.sleep(2)
 
-    # 2. Open Web Browser
-    target_url = "http://127.0.0.1:8501"
-    print(f"\n[2/2] 🌐 Launching Streamlit Dashboard on {target_url} ...")
+    # 2. Open Web Browser to the React UI
+    target_url = "http://127.0.0.1:8000"
+    print(f"\n[2/2] 🌐 Launching Modern React Clinical Dashboard on {target_url} ...")
     try:
         webbrowser.open(target_url)
     except Exception:

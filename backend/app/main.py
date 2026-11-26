@@ -250,3 +250,11 @@ def get_models_info():
         "disclaimer": DISCLAIMER,
         "models": model_service.get_registry_info()
     }
+
+
+# Mount modern React frontend if built
+dist_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "frontend-react", "dist")
+if os.path.exists(dist_dir):
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=dist_dir, html=True), name="static_frontend")
+

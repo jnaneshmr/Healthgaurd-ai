@@ -28,6 +28,10 @@ wheels/
 *.egg
 .pytest_cache/
 
+# Node.js
+frontend-react/node_modules/
+!frontend-react/dist/
+
 # Environments
 .env
 .venv
